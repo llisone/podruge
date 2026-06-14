@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для самой особенной ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Montserrat', sans-serif;
+            background: #0d0d0d;
+            color: #e0d6e6;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Звёздный фон */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.8); }
+        }
+
+        /* Частички-сердечки */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-particle {
+            position: absolute;
+            opacity: 0;
+            animation: floatUp 8s infinite ease-in;
+            font-size: 20px;
+            filter: drop-shadow(0 0 6px rgba(255, 80, 120, 0.6));
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg) scale(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateY(50vh) rotate(180deg) scale(1.2);
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) rotate(360deg) scale(0.3);
+            }
+        }
+
+        /* Навигация */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 10, 20, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(180, 80, 120, 0.4);
+            box-shadow: 0 4px 30px rgba(180, 60, 100, 0.25);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #c0a0c0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            letter-spacing: 0.5px;
+            border: 1px solid transparent;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #ff4d7a;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px #ff4d7a;
+        }
+
+        .nav-link:hover {
+            color: #ff4d7a;
+            background: rgba(255, 60, 100, 0.1);
+            transform: translateY(-3px);
+            border-color: rgba(255, 60, 100, 0.4);
+            box-shadow: 0 8px 30px rgba(255, 60, 100, 0.25);
+        }
+
+        .nav-link:hover::before {
+            width: 60%;
+        }
+
+        .nav-emoji {
+            margin-right: 5px;
+        }
+
+        /* Основной контент */
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Заголовок */
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff4d7a, #c44d8f, #ff2d6d, #e84393, #ff6b9d);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            filter: drop-shadow(0 0 20px rgba(255, 60, 100, 0.4));
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #b090b0;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .hero-crown {
+            font-size: 4rem;
+            animation: bounceCrown 2s ease-in-out infinite;
+            display: block;
+            filter: drop-shadow(0 0 15px rgba(255, 180, 50, 0.6));
+        }
+
+        @keyframes bounceCrown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Разделы */
+        section {
+            margin: 50px 0;
+            padding: 40px;
+            background: rgba(20, 15, 28, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(180, 80, 130, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(180, 60, 120, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255, 60, 120, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -30%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(180, 60, 180, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 60, 120, 0.15);
+            border-color: rgba(255, 60, 120, 0.5);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #e8a0c0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 20px rgba(255, 100, 150, 0.3);
+        }
+
+        .section-title .icon {
+            font-size: 2.2rem;
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #c8b8d0;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(255, 60, 120, 0.2) 0%, rgba(255, 60, 120, 0.2) 100%);
+            background-position: 0 60%;
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            padding: 0 5px;
+            font-weight: 600;
+            color: #f0a0c0;
+        }
+
+        /* Фотогалерея */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(180, 80, 120, 0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.04) rotate(-1deg);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 60, 120, 0.5), 0 0 0 3px rgba(255, 60, 120, 0.6);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            filter: brightness(0.9);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(20, 5, 15, 0.9), rgba(180, 40, 80, 0.5), transparent);
+            color: #fff;
+            padding: 25px 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+            letter-spacing: 1px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Список качеств */
+        .qualities-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .qualities-list li {
+            background: rgba(30, 18, 35, 0.8);
+            padding: 18px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #d8a0c0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(180, 80, 120, 0.35);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .qualities-list li:hover {
+            background: rgba(50, 20, 45, 0.9);
+            transform: translateX(8px);
+            border-color: #ff4d7a;
+            box-shadow: 0 8px 25px rgba(255, 60, 100, 0.2);
+            color: #ff8aaf;
+        }
+
+        .quality-emoji {
+            font-size: 1.5rem;
+        }
+
+        /* Цитата */
+        .quote-block {
+            text-align: center;
+            padding: 30px;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #c0a0c0;
+            border-left: 4px solid #ff4d7a;
+            border-right: 4px solid #ff4d7a;
+            border-radius: 0 30px 0 30px;
+            background: rgba(30, 15, 35, 0.5);
+            margin: 30px 0;
+            box-shadow: 0 0 25px rgba(255, 60, 100, 0.1);
+        }
+
+        .quote-author {
+            font-weight: 700;
+            font-style: normal;
+            color: #e8a0c0;
+            margin-top: 15px;
+        }
+
+        /* Секретный блок */
+        .secret-message {
+            background: rgba(30, 15, 35, 0.8);
+            border: 2px dashed #ff4d7a;
+            border-radius: 25px;
+            padding: 35px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .secret-message:hover {
+            background: rgba(50, 20, 45, 0.9);
+            box-shadow: 0 0 50px rgba(255, 60, 120, 0.35);
+            border-color: #ff7099;
+        }
+
+        .secret-text {
+            font-size: 1.2rem;
+            color: #c090b0;
+            font-weight: 500;
+        }
+
+        .secret-hidden {
+            display: none;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff5c85;
+            animation: fadeInUp 0.6s ease;
+            text-shadow: 0 0 15px rgba(255, 60, 100, 0.4);
+        }
+
+        .secret-message.revealed .secret-hidden {
+            display: block;
+        }
+        .secret-message.revealed .secret-text {
+            display: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #907090;
+            font-size: 0.95rem;
+            margin-top: 40px;
+        }
+
+        .footer-hearts {
+            font-size: 1.5rem;
+            animation: pulse 1.5s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 8px rgba(255, 60, 100, 0.5));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d0d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a1a2a;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff4d7a;
+        }
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            section {
+                padding: 25px 18px;
+                margin: 30px 0;
+                border-radius: 20px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            .nav-link {
+                font-size: 0.85rem;
+                padding: 8px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Звёзды -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Летающие сердечки -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="nav-link"><span class="nav-emoji">🏠</span> Главная</a>
+            <a href="#about" class="nav-link"><span class="nav-emoji">🌸</span> О тебе</a>
+            <a href="#gallery" class="nav-link"><span class="nav-emoji">📸</span> Фоточки</a>
+            <a href="#why" class="nav-link"><span class="nav-emoji">💖</span> Почему ты</a>
+            <a href="#secret" class="nav-link"><span class="nav-emoji">🔮</span> Секретик</a>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="main-container">
+
+        <!-- Главный экран -->
+        <section id="home" class="hero-section" style="background: transparent; box-shadow: none; border: none;">
+            <div class="hero-crown">👑</div>
+            <h1 class="hero-title">Моя самая-самая</h1>
+            <p class="hero-subtitle">Этот сайт — маленькое признание в том,<br>как сильно я тебя ценю ✨</p>
+        </section>
+
+        <!-- О тебе -->
+        <section id="about">
+            <h2 class="section-title"><span class="icon">🌸</span> О тебе</h2>
+            <p class="section-text">
+                Знаешь, есть люди, которые просто <span class="highlight">освещают всё вокруг</span> — и ты именно такая.
+                Твоя улыбка способна растопить самый хмурый день, а твой смех — это мелодия, которую хочется слушать
+                снова и снова. Ты невероятно <span class="highlight">тёплая, искренняя и настоящая</span>.
+            </p>
+            <p class="section-text">
+                С тобой легко молчать и весело говорить обо всём на свете. Ты умеешь слушать, понимать
+                и поддерживать — а это редкий дар. В тебе столько <span class="highlight">нежности, мудрости и света</span>,
+                что иногда мне кажется: ты состоишь из звёздной пыли и лепестков роз.
+            </p>
+            <div class="quote-block">
+                «Ты — как неон в ночном городе: яркая, заметная и невероятно стильная.»
+                <div class="quote-author">— Моё сердце</div>
+            </div>
+        </section>
+
+        <!-- Галерея -->
+        <section id="gallery">
+            <h2 class="section-title"><span class="icon">📸</span> Твои лучшие моменты</h2>
+            <p class="section-text">
+                Каждая твоя фотография — это маленькая история. Вот несколько кадров,
+                которые хранят твою <span class="highlight">красоту, эмоции и волшебство</span>.
+            </p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="фотка1.jpg" alt="Фото 1" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22><rect fill=%22%231a0a14%22 width=%22300%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23e8a0c0%22 font-size=%2220%22 font-family=%22sans-serif%22>🌸 Фото 1</text></svg>'">
+                    <div class="gallery-overlay">✨ Сияние</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="фотка2.jpg" alt="Фото 2" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22><rect fill=%22%231a0a14%22 width=%22300%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23e8a0c0%22 font-size=%2220%22 font-family=%22sans-serif%22>💕 Фото 2</text></svg>'">
+                    <div class="gallery-overlay">💕 Нежность</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="фотка3.jpg" alt="Фото 3" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22><rect fill=%22%231a0a14%22 width=%22300%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23e8a0c0%22 font-size=%2220%22 font-family=%22sans-serif%22>🌟 Фото 3</text></svg>'">
+                    <div class="gallery-overlay">🌟 Звезда</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="фотка4.jpg" alt="Фото 4" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22><rect fill=%22%231a0a14%22 width=%22300%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23e8a0c0%22 font-size=%2220%22 font-family=%22sans-serif%22>🎀 Фото 4</text></svg>'">
+                    <div class="gallery-overlay">🎀 Очарование</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="фотка5.jpg" alt="Фото 5" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22><rect fill=%22%231a0a14%22 width=%22300%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23e8a0c0%22 font-size=%2220%22 font-family=%22sans-serif%22>🦋 Фото 5</text></svg>'">
+                    <div class="gallery-overlay">🦋 Лёгкость</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="фотка6.jpg" alt="Фото 6" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22><rect fill=%22%231a0a14%22 width=%22300%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23e8a0c0%22 font-size=%2220%22 font-family=%22sans-serif%22>💫 Фото 6</text></svg>'">
+                    <div class="gallery-overlay">💫 Волшебство</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Почему ты -->
+        <section id="why">
+            <h2 class="section-title"><span class="icon">💖</span> Почему ты ахуенная</h2>
+            <p class="section-text">
+                Серьёзно, можно перечислять бесконечно. Но вот лишь малая часть того,
+                что делает тебя <span class="highlight">совершенно особенной</span>:
+            </p>
+            <ul class="qualities-list">
+                <li><span class="quality-emoji">🔥</span> Твоя энергетика</li>
+                <li><span class="quality-emoji">🧠</span> Острый ум</li>
+                <li><span class="quality-emoji">😂</span> Чувство юмора</li>
+                <li><span class="quality-emoji">💪</span> Сила духа</li>
+                <li><span class="quality-emoji">🎨</span> Творческая душа</li>
+                <li><span class="quality-emoji">🤗</span> Умение обнимать</li>
+                <li><span class="quality-emoji">👁️</span> Твой взгляд</li>
+                <li><span class="quality-emoji">💬</span> Искренность</li>
+                <li><span class="quality-emoji">🌻</span> Солнечность</li>
+                <li><span class="quality-emoji">🦄</span> Уникальность</li>
+                <li><span class="quality-emoji">🍰</span> Ты вкусно пахнешь</li>
+                <li><span class="quality-emoji">✨</span> Просто ты</li>
+            </ul>
+            <div class="quote-block">
+                «Если бы крутость измерялась в ваттах, ты бы освещала целый мегаполис.»
+                <div class="quote-author">— Вселенная</div>
+            </div>
+        </section>
+
+        <!-- Секретик -->
+        <section id="secret">
+            <h2 class="section-title"><span class="icon">🔮</span> Секретик</h2>
+            <p class="section-text">
+                Тут кое-что особенное. <span class="highlight">Нажми на блок ниже</span>, если хочешь узнать...
+            </p>
+            <div class="secret-message" id="secretBlock" onclick="revealSecret()">
+                <span class="secret-text">👇 Жми сюда, тут секрет 👇</span>
+                <span class="secret-hidden">
+                    💌 Ты — самый важный человек в моей жизни. <br>
+                    Спасибо, что ты есть. Я тебя обожаю! 💕🫶✨
+                </span>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>Сделано с <span class="footer-hearts">💗💗💗</span> для самой лучшей подружки</p>
+        <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.7;">© 2026 — Твой личный фан-сайт ✨</p>
+    </footer>
+
+    <script>
+        // Звёзды
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = (1 + Math.random() * 3) + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (2 + Math.random() * 4) + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // Летающие сердечки
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const emojis = ['💕', '💖', '💗', '💝', '✨', '🌸', '🦋', '💫', '🌟', '💐', '🫶', '💞', '🖤', '💜'];
+
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('span');
+                heart.classList.add('heart-particle');
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (6 + Math.random() * 10) + 's';
+                heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Секретное сообщение
+        function revealSecret() {
+            const block = document.getElementById('secretBlock');
+            block.classList.add('revealed');
+        }
+
+        // Плавный скролл
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Запуск
+        createStars();
+        createHearts();
+
+        console.log('🖤 Привет! Ты заглянула в консоль. Ты — легенда! ✨');
+        console.log('P.S. Этот сайт создан специально для тебя. Ты ахуенная! 🫶');
+    </script>
+</body>
+</html>
